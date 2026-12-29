@@ -1,0 +1,231 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --v-bg: #F4F5F7;
+  --v-surface: #FFFFFF;
+  --v-surface-2: #ECEEF1;
+  --v-titanium: #B9BEC6;
+  --v-platinum: #D9DDE3;
+  --v-graphite: #383C43;
+  --v-text: #111317;
+  --v-text-muted: #656B74;
+  --v-border: #E3E5E9;
+  --v-action: #191B20;
+  --v-action-fg: #FFFFFF;
+  --v-positive: #187B58;
+  --v-warning: #98610D;
+  --v-negative: #BB3E46;
+  --v-accent: #191B20;
+  --v-hero-from: #E5E8EE;
+  --v-hero-mid: #D3D8E0;
+  --v-hero-to: #BEC4CE;
+  --v-hero-text: #111317;
+  --v-hero-muted: #4C525C;
+}
+
+.dark {
+  --v-bg: #0D0F12;
+  --v-surface: #191C21;
+  --v-surface-2: #23272D;
+  --v-titanium: #AEB5BF;
+  --v-platinum: #2D323B;
+  --v-graphite: #C5CBD4;
+  --v-text: #F5F6F8;
+  --v-text-muted: #A0A7B1;
+  --v-border: #30343B;
+  --v-action: #E1E5EB;
+  --v-action-fg: #111317;
+  --v-positive: #34B384;
+  --v-warning: #E0A441;
+  --v-negative: #E36971;
+  --v-accent: #E1E5EB;
+  --v-hero-from: #2A2F38;
+  --v-hero-mid: #1F232A;
+  --v-hero-to: #15181D;
+  --v-hero-text: #F5F6F8;
+  --v-hero-muted: #9FA7B3;
+}
+
+/* Theme variants */
+[data-theme="platinum-white"] {
+  --v-bg: #F8F9FB;
+  --v-surface: #FFFFFF;
+  --v-surface-2: #F0F2F5;
+  --v-hero-from: #F1F3F7;
+  --v-hero-mid: #E4E7EE;
+  --v-hero-to: #D5D9E2;
+}
+.dark[data-theme="platinum-white"] {
+  --v-bg: #111318;
+  --v-surface: #1B1E25;
+  --v-surface-2: #252933;
+}
+
+[data-theme="midnight-graphite"] {
+  --v-bg: #EAECEF;
+  --v-surface: #F7F8FA;
+  --v-surface-2: #E2E5EA;
+  --v-hero-from: #31363F;
+  --v-hero-mid: #23272E;
+  --v-hero-to: #16191E;
+  --v-hero-text: #F5F6F8;
+  --v-hero-muted: #A4ACB8;
+}
+.dark[data-theme="midnight-graphite"] {
+  --v-bg: #0A0C0F;
+  --v-surface: #14171C;
+  --v-surface-2: #1E2229;
+  --v-hero-from: #2C313A;
+  --v-hero-mid: #1D2128;
+  --v-hero-to: #12151A;
+  --v-hero-text: #F5F6F8;
+  --v-hero-muted: #A0A8B4;
+}
+
+[data-theme="carbon-black"] {
+  --v-bg: #ECEEEF;
+  --v-surface: #FFFFFF;
+  --v-surface-2: #E4E6E9;
+  --v-hero-from: #202327;
+  --v-hero-mid: #141619;
+  --v-hero-to: #0B0C0E;
+  --v-hero-text: #F5F6F8;
+  --v-hero-muted: #9BA2AD;
+}
+.dark[data-theme="carbon-black"] {
+  --v-bg: #07080A;
+  --v-surface: #111317;
+  --v-surface-2: #1A1D22;
+  --v-border: #252930;
+  --v-hero-from: #1F2228;
+  --v-hero-mid: #14161A;
+  --v-hero-to: #0B0C0F;
+  --v-hero-text: #F5F6F8;
+  --v-hero-muted: #9CA3AF;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    background-color: var(--v-bg);
+    color: var(--v-text);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--v-bg);
+    color: var(--v-text);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Brushed titanium hero card surface */
+.titanium-card {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(135deg, var(--v-hero-from) 0%, var(--v-hero-mid) 52%, var(--v-hero-to) 100%);
+  color: var(--v-hero-text);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08),
+    0 12px 30px -14px rgba(17, 19, 23, 0.22);
+}
+
+.dark .titanium-card,
+[data-theme="midnight-graphite"] .titanium-card,
+[data-theme="carbon-black"] .titanium-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 16px 36px -14px rgba(0, 0, 0, 0.55);
+}
+
+/* Machined silver button (central + control and quick actions) */
+.machined-silver-btn {
+  background: linear-gradient(155deg, #F8F9FB 0%, #D9DDE3 48%, #B2B8C2 100%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1.5px 2px rgba(56, 60, 67, 0.24),
+    0 8px 20px -6px rgba(17, 19, 23, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.65);
+  color: #111317;
+}
+
+.dark .machined-silver-btn {
+  background: linear-gradient(155deg, #E8ECF2 0%, #BFC5CE 50%, #9299A5 100%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.8),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.35),
+    0 10px 24px -6px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.25);
+  color: #111317;
+}
+
+/* Tactile card surface */
+.vault-card {
+  background-color: var(--v-surface);
+  border: 1px solid var(--v-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 4px 16px -8px rgba(17, 19, 23, 0.08);
+}
+
+.dark .vault-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 8px 22px -10px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle metallic contact shadow under 3D silver assets */
+.silver-asset-shadow {
+  filter: drop-shadow(0 8px 10px rgba(17, 19, 23, 0.16));
+}
+.dark .silver-asset-shadow {
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars cleanly where horizontal carousels exist */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

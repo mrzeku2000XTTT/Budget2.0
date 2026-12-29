@@ -1,0 +1,6 @@
+{
+  "name": "VAULT",
+  "description": "Every dollar. Under control. Tactile digital cash stuffing, envelope budgeting, cash flow forecasting, and intelligent personal finance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

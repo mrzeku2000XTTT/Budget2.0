@@ -1,0 +1,1482 @@
+Build a fully functional, production-quality, mobile-first personal finance and budgeting application called VAULT.
+
+TAGLINE
+Every dollar. Under control.
+
+PRODUCT VISION
+
+VAULT is a premium personal finance application designed around digital cash stuffing, intelligent budgeting, financial discipline, and wealth management.
+
+The application should feel like owning a beautifully engineered financial instrument.
+
+Combine the simplicity of envelope budgeting with the sophistication of a luxury banking application, Apple's design precision, and the tactile industrial aesthetic of brushed titanium.
+
+The attached reference image establishes the desired interface composition, spacing, visual hierarchy, card architecture, and miniature 3D asset treatment.
+
+Transform its pink aesthetic into a masculine silver, platinum, graphite, and polished titanium experience.
+
+Use the supplied Silver Budget Icons throughout the application.
+
+Build the actual functioning application with working calculations, interactive controls, persistent data, responsive layouts, and meaningful animations.
+
+Do not create a marketing landing page.
+
+Do not stop at a static dashboard.
+
+Every visible interactive element must work.
+
+==================================================
+01. TECHNOLOGY
+==================================================
+
+Use:
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Motion for React
+- Lucide React for utility icons
+- Recharts for financial visualizations
+- IndexedDB for local-first storage
+- Firebase Authentication for optional accounts
+- Cloud Firestore for optional cloud synchronization
+- Gemini API for intelligent financial assistance
+- Progressive Web App functionality
+
+Use modular, maintainable architecture.
+
+Separate financial calculations, UI components, persistence, authentication, AI integration, and application state.
+
+The application must remain functional without Firebase or Gemini credentials.
+
+Provide a complete local guest experience.
+
+Use server-side endpoints for AI requests and protect API credentials.
+
+==================================================
+02. DESIGN SYSTEM
+==================================================
+
+DESIGN DIRECTION
+
+Premium masculine minimalism.
+
+Brushed titanium.
+Machined aluminum.
+Polished chrome.
+Soft white surfaces.
+Graphite typography.
+Subtle black detailing.
+Precision-engineered components.
+
+The application should feel expensive, calm, mature, and exceptionally easy to operate.
+
+Avoid:
+
+- Excessive gradients
+- Neon colors
+- Cyberpunk aesthetics
+- Generic crypto dashboards
+- Oversized typography
+- Excessive glassmorphism
+- Unnecessary decorative charts
+- Generic purple AI styling
+- Cartoon emoji icons
+- Dense spreadsheet interfaces
+- Excessive shadows
+- Large empty spaces
+- Generic SaaS dashboard templates
+
+COLOR PALETTE
+
+Light mode:
+
+Background: #F4F5F7
+Primary surface: #FFFFFF
+Secondary surface: #ECEEF1
+Titanium: #B9BEC6
+Platinum: #D9DDE3
+Graphite: #383C43
+Primary text: #111317
+Secondary text: #656B74
+Border: #E3E5E9
+Primary action: #191B20
+Positive: #187B58
+Warning: #98610D
+Negative: #BB3E46
+
+Dark mode:
+
+Background: #0D0F12
+Primary surface: #191C21
+Secondary surface: #23272D
+Titanium: #AEB5BF
+Primary text: #F5F6F8
+Secondary text: #A0A7B1
+Border: #30343B
+Primary action: #E1E5EB
+
+Use restrained semantic colors only when communicating meaningful financial information.
+
+TYPOGRAPHY
+
+Use Inter or a similar modern Apple-inspired system font.
+
+Use tabular numerals for all monetary values.
+
+Balance display: 36px to 42px, semibold.
+Page headings: 26px.
+Section headings: 17px.
+Card values: 16px.
+Body text: 14px.
+Supporting labels: 12px.
+
+Use precise typography, consistent alignment, and comfortable spacing.
+
+COMPONENT GEOMETRY
+
+Screen padding: 20px.
+Card radius: 20px.
+Small card radius: 16px.
+Input radius: 14px.
+Button radius: 16px.
+Section spacing: 24px.
+Grid gap: 12px.
+Minimum touch target: 44px.
+
+Use subtle inner highlights and soft directional shadows to create tactile depth.
+
+==================================================
+03. PROVIDED 3D ASSETS
+==================================================
+
+Use the supplied transparent PNG assets as the primary visual identity.
+
+Import them into:
+
+/public/assets/silver/
+
+ASSET MAPPING
+
+housing.png — Rent and mortgage
+groceries.png — Groceries
+coffee.png — Dining and coffee
+fuel.png — Gas and fuel
+shopping.png — Shopping
+utilities.png — Utilities
+phone.png — Phone and internet
+car.png — Transportation
+savings.png — Personal savings
+travel.png — Vacation funds
+emergency.png — Emergency funds
+coins.png — Income and available money
+
+sealed.png — Closed budget envelope
+funded.png — Funded envelope
+empty.png — Empty envelope
+complete.png — Completed envelope
+assistant.png — AI financial assistant
+household.png — Shared household budgeting
+subscriptions.png — Recurring subscriptions
+forecast.png — Cash flow projections
+payday.png — Payday calendar
+reminder.png — Financial reminders
+goal.png — Savings targets
+theme.png — Appearance customization
+
+Preserve their original transparency, proportions and metallic textures.
+
+Use object-fit: contain.
+
+Do not place unnecessary colored circles behind the 3D objects.
+
+The objects should appear to sit naturally within each card.
+
+Use subtle contact shadows.
+
+Display icons between 38px and 72px depending on their context.
+
+Use larger assets between 110px and 160px for onboarding, celebrations, and empty states.
+
+Create a reusable asset registry so future visual themes can replace every asset without changing business logic.
+
+If an asset is missing, use a monochrome Lucide fallback until the corresponding PNG is supplied.
+
+==================================================
+04. APPLICATION NAVIGATION
+==================================================
+
+Create a floating bottom navigation dock with five positions:
+
+1. Home
+2. Envelopes
+3. Central Add button
+4. Insights
+5. Profile
+
+The central Add button should be a slightly elevated, machined silver circular control with a dark plus symbol.
+
+Use a realistic brushed-metal gradient, subtle inner bevel, thin chrome edge, and tactile press animation.
+
+Keep navigation visible on primary screens.
+
+Respect iPhone safe areas.
+
+Support gesture-based dismissal of bottom sheets.
+
+Provide smooth transitions between tabs.
+
+==================================================
+05. HOME SCREEN
+==================================================
+
+This is the most important screen.
+
+Follow the visual composition of the supplied reference.
+
+The home screen should feel immediately understandable within three seconds.
+
+TOP HEADER
+
+Left:
+
+VAULT wordmark in bold, subtly italicized uppercase typography.
+
+Below it:
+
+Good morning, Zeku
+
+Use the user's actual chosen display name.
+
+Right:
+
+Notification bell.
+Small circular profile avatar.
+
+HERO BALANCE CARD
+
+Create a premium horizontal titanium financial card.
+
+Full available width.
+Approximately 180px tall on mobile.
+22px rounded corners.
+
+Use layered silver gradients, fine brushed-metal texture, soft highlights, and subtle embossed detailing.
+
+Place the funded envelope 3D asset on the right side.
+
+Keep the left side clean and readable.
+
+Example content:
+
+AVAILABLE TO BUDGET
+
+$1,240.00
+
+Total balance
+$5,840.00
+
+Next payday
+January 15
+
+Include a small privacy toggle that hides financial values.
+
+Include a subtle segmented allocation bar near the bottom of the card.
+
+Segments represent:
+
+- Fixed expenses
+- Flexible spending
+- Savings
+- Unallocated money
+
+The card must reflect real application data.
+
+Tapping the card opens the balance breakdown.
+
+QUICK ACTIONS
+
+Immediately below the hero card, display four evenly spaced compact circular action buttons.
+
+1. Add Income
+2. Expense
+3. Transfer
+4. Allocate
+
+Use premium metallic buttons with simple monochrome symbols.
+
+Include short labels underneath.
+
+Each action opens its corresponding working form.
+
+MONTHLY OVERVIEW
+
+Display a compact horizontal section showing:
+
+Spent this month
+Remaining budget
+Days until payday
+
+Include a subtle progress bar.
+
+MY ENVELOPES
+
+Section heading:
+
+My Envelopes                  See all
+
+Display a two-column grid of financial envelopes.
+
+Each card includes:
+
+- Silver 3D category object
+- Category name
+- Remaining balance
+- Small allocation progress indicator
+- Optional recurring expense indicator
+
+Example cards:
+
+Housing
+$1,200.00 remaining
+
+Groceries
+$320.00 remaining
+
+Gas
+$140.00 remaining
+
+Dining
+$85.00 remaining
+
+Use the assets as visual anchors.
+
+The monetary amount should remain the primary information.
+
+RECENT ACTIVITY
+
+Display the five most recent transactions.
+
+Each row includes:
+
+- Category image
+- Merchant or transaction name
+- Date
+- Envelope
+- Financial amount
+
+Include a link to complete transaction history.
+
+AI INSIGHT
+
+Create a compact premium card featuring assistant.png.
+
+Example:
+
+"Your dining budget is running ahead of schedule. You have $85 remaining for the next 12 days."
+
+Provide useful insights based on actual user data.
+
+Hide this section when there is insufficient information.
+
+==================================================
+06. DIGITAL ENVELOPE SYSTEM
+==================================================
+
+The application is built around digital envelope budgeting.
+
+Users receive income and distribute available money into individual financial envelopes.
+
+Each envelope represents a purpose.
+
+Create three primary envelope groups.
+
+FIXED EXPENSES
+
+- Rent
+- Mortgage
+- Car payment
+- Insurance
+- Electricity
+- Water
+- Internet
+- Mobile phone
+- Subscriptions
+- Debt payments
+
+VARIABLE EXPENSES
+
+- Groceries
+- Dining
+- Fuel
+- Shopping
+- Entertainment
+- Personal care
+- Fitness
+- Hobbies
+- Transportation
+
+SAVINGS
+
+- Emergency fund
+- Vacation
+- New vehicle
+- Home down payment
+- Investments
+- Education
+- Custom financial goals
+
+Users can create unlimited custom categories.
+
+Each envelope must support:
+
+- Custom name
+- Custom icon
+- Envelope type
+- Current balance
+- Target amount
+- Funding frequency
+- Optional due date
+- Optional recurring amount
+- Rollover preference
+- Spending limit
+- Notes
+- Transaction history
+- Archive functionality
+- Reordering
+- Automatic allocation rules
+- Custom reminders
+
+Allow users to switch between grid and list layouts.
+
+Allow drag-and-drop organization.
+
+Provide collapsible envelope groups.
+
+Show group totals.
+
+==================================================
+07. INTERACTIVE ENVELOPE EXPERIENCE
+==================================================
+
+Make envelope budgeting visually satisfying.
+
+When a user opens an envelope:
+
+Animate the envelope card expanding into a detailed screen.
+
+Display the corresponding 3D category object at the top.
+
+Show:
+
+Groceries
+
+$320.00 remaining
+
+$180 spent of $500
+
+Display a premium circular progress ring with an animated silver fill.
+
+Below it, show:
+
+- Add Funds
+- Record Expense
+- Transfer
+- Edit
+
+Display transaction history underneath.
+
+ENVELOPE STATES
+
+Empty:
+Use empty.png.
+
+Funded:
+Use funded.png.
+
+Completed:
+Use complete.png.
+
+Closed or archived:
+Use sealed.png.
+
+FUNDING ANIMATION
+
+When money is allocated:
+
+1. The selected envelope lifts slightly.
+2. A miniature silver coin travels toward it.
+3. The envelope transitions to its funded state.
+4. The monetary amount updates smoothly.
+5. The progress indicator advances.
+6. A subtle confirmation appears.
+
+Use layered animation and natural easing.
+
+Duration between 450ms and 750ms.
+
+Avoid excessive bouncing or childish effects.
+
+Respect reduced-motion preferences.
+
+==================================================
+08. PAYDAY AND CASH STUFFING
+==================================================
+
+Create a dedicated payday allocation experience.
+
+When the user records income:
+
+Display:
+
+You've received $3,000.00
+
+How would you like to distribute it?
+
+Provide three choices:
+
+- Allocate manually
+- Use previous budget
+- Smart allocation
+
+MANUAL ALLOCATION
+
+Display a sticky available-to-budget amount at the top.
+
+Show each envelope with:
+
+3D icon
+Category name
+Recommended target
+Current balance
+Editable allocation amount
+Optional slider
+
+As users allocate money, update the remaining available amount instantly.
+
+Example:
+
+Income: $3,000
+
+Housing: $1,200
+Groceries: $400
+Fuel: $200
+Dining: $150
+Bills: $250
+Shopping: $200
+Savings: $600
+
+Remaining: $0.00
+
+Provide a prominent confirmation button.
+
+When all money is assigned, display:
+
+Every dollar has a purpose.
+
+SMART ALLOCATION
+
+Calculate suggested funding based on:
+
+- Upcoming bills
+- Current envelope balances
+- Financial priorities
+- Previous spending
+- Savings deadlines
+- Payday frequency
+- User-defined minimum balances
+
+Prioritize required bills and necessary spending.
+
+Never allocate more than available money.
+
+Explain recommendations clearly.
+
+Require user confirmation before committing allocations.
+
+==================================================
+09. ADD TRANSACTION EXPERIENCE
+==================================================
+
+The central plus button opens a premium bottom sheet.
+
+Available actions:
+
+- Record expense
+- Add income
+- Transfer between envelopes
+- Allocate funds
+- Create envelope
+- Create savings goal
+- Add recurring payment
+
+EXPENSE FORM
+
+Include:
+
+Large currency keypad.
+Amount input.
+Category selection.
+Merchant.
+Date.
+Payment account.
+Optional description.
+Optional receipt attachment.
+Recurring expense option.
+
+Show the selected envelope balance before and after the transaction.
+
+Provide immediate feedback.
+
+If spending exceeds an envelope balance:
+
+Offer to transfer funds from another envelope, cancel, or explicitly record an overspent envelope.
+
+Do not silently move funds.
+
+INCOME FORM
+
+Include:
+
+Amount.
+Income source.
+Payment date.
+Receiving account.
+Recurring income schedule.
+Allocate immediately toggle.
+
+TRANSFER FORM
+
+Include:
+
+Source envelope.
+Destination envelope.
+Amount.
+Optional note.
+Before-and-after balances.
+
+Animate the transfer between two silver envelope representations.
+
+==================================================
+10. FINANCIAL CALCULATION ENGINE
+==================================================
+
+Implement accurate financial accounting.
+
+Store all monetary amounts in integer minor currency units.
+
+Do not use floating-point arithmetic for financial calculations.
+
+Use a consistent transaction ledger.
+
+Core calculations:
+
+Total tracked cash balance =
+Opening balances + income - expenses + refunds
++ external account adjustments.
+
+Available to budget =
+Total tracked cash balance - total envelope balances.
+
+Envelope balance =
+Opening allocation + allocations received
++ transfers in - transfers out
+- expenses + refunds - released allocations.
+
+Monthly spending =
+Expenses during the selected month
+minus applicable refunds.
+
+Savings progress =
+Current saved amount divided by target amount.
+
+Internal envelope transfers must never increase total income or total spending.
+
+Allocating money must never reduce the user's total tracked cash.
+
+Account-to-account transfers must preserve the combined balance.
+
+Support:
+
+- Editing transactions
+- Deleting transactions
+- Reversing transactions
+- Duplicate transaction prevention
+- Refunds
+- Partial refunds
+- Negative envelope balances
+- Month rollover
+- Multiple accounts
+- Multiple pay schedules
+- Leap years
+- Currency formatting
+- User timezone handling
+
+Prevent invalid financial states.
+
+Use atomic updates.
+
+Provide an undo action for recently completed transactions.
+
+Maintain a consistent audit history.
+
+==================================================
+11. AI FINANCIAL ASSISTANT
+==================================================
+
+Create an integrated AI assistant called ATLAS.
+
+Use assistant.png as its visual identity.
+
+ATLAS should act as a practical personal budgeting assistant.
+
+Provide a dedicated conversational interface and contextual financial insights.
+
+Example questions:
+
+"Can I afford a $350 purchase?"
+
+"How much can I spend today?"
+
+"Where did my money go this month?"
+
+"How can I save $5,000 by December?"
+
+"Which subscriptions am I paying for?"
+
+"How much should I allocate on payday?"
+
+"What happens if my income drops by 20%?"
+
+ATLAS should use real financial data and deterministic calculations.
+
+Show the assumptions behind its answers.
+
+Provide suggested actions that users can review.
+
+Example:
+
+You have $280 remaining after upcoming bills and your emergency savings target.
+
+A $350 purchase would leave you $70 short.
+
+Suggested options:
+
+- Reduce discretionary spending
+- Wait until your next payday
+- Adjust your savings contribution
+
+ATLAS must never independently move funds, modify transactions, or change budgets.
+
+Require explicit confirmation for every proposed modification.
+
+Use Gemini for natural-language understanding and explanations.
+
+Use the application's calculation engine for monetary arithmetic.
+
+Send only the minimum necessary financial context to Gemini with user consent.
+
+Never expose account credentials or private API keys.
+
+Provide offline rule-based insights if Gemini is unavailable.
+
+==================================================
+12. INSIGHTS AND ANALYTICS
+==================================================
+
+Create a premium financial intelligence screen.
+
+Include selectable periods:
+
+- Week
+- Month
+- Three months
+- Six months
+- Year
+- Custom range
+
+Display:
+
+INCOME VS EXPENSES
+
+Interactive line or bar chart.
+
+SPENDING BREAKDOWN
+
+Silver and graphite donut chart with distinguishable labels.
+
+CASH FLOW
+
+Historical balance visualization.
+
+SAVINGS RATE
+
+Monthly savings progression.
+
+SPENDING TRENDS
+
+Compare current spending with previous periods.
+
+CATEGORY ANALYSIS
+
+Show the highest spending categories.
+
+SUBSCRIPTION COST
+
+Monthly and annual subscription totals.
+
+SAFE-TO-SPEND
+
+Calculate discretionary money remaining after protected obligations.
+
+Provide an understandable breakdown.
+
+All charts must be interactive.
+
+Users should be able to tap data points, inspect values, and open corresponding transactions.
+
+Provide accessible text equivalents.
+
+==================================================
+13. CASH FLOW FORECASTING
+==================================================
+
+Create a forecasting engine using:
+
+- Current cash balance
+- Scheduled income
+- Upcoming bills
+- Recurring payments
+- Expected variable expenses
+- Planned savings contributions
+
+Display projections for:
+
+7 days
+14 days
+30 days
+90 days
+
+Use a premium silver forecast chart.
+
+Display projected low-balance dates.
+
+Highlight potential shortfalls before they occur.
+
+Create a What If mode.
+
+Allow users to simulate:
+
+- Buying a new vehicle
+- Increasing rent
+- Changing income
+- Adding a subscription
+- Taking a vacation
+- Making a large purchase
+- Increasing monthly savings
+
+Show the projected effect without modifying actual financial records.
+
+Clearly distinguish estimates from confirmed transactions.
+
+==================================================
+14. SUBSCRIPTION MANAGEMENT
+==================================================
+
+Create a dedicated subscription center using subscriptions.png.
+
+Support manual entry and suggested recurring payment detection from transaction history.
+
+Display:
+
+Service name.
+Monthly cost.
+Annual cost.
+Billing date.
+Payment frequency.
+Associated envelope.
+Next renewal.
+Active or paused status.
+
+Example services:
+
+Netflix
+Spotify
+ChatGPT
+Apple Music
+Gym membership
+Internet service
+
+Display:
+
+Total monthly subscriptions.
+Total yearly subscriptions.
+Upcoming renewals.
+
+Allow:
+
+- Add subscription
+- Edit subscription
+- Pause tracking
+- Mark cancelled
+- Set renewal reminder
+- View payment history
+
+Never claim to cancel a third-party service when the application only updates its local tracking status.
+
+==================================================
+15. SAVINGS GOALS
+==================================================
+
+Create visually rewarding savings goals.
+
+Use premium 3D silver objects.
+
+Examples:
+
+Emergency Fund
+New Car
+Vacation
+First Home
+Business Capital
+Education
+Custom Goal
+
+Each goal includes:
+
+Target amount.
+Current amount.
+Target date.
+Contribution frequency.
+Required contribution per payday.
+Percentage complete.
+Estimated completion date.
+
+Display a metallic circular progress ring.
+
+Animate progress when contributions are made.
+
+When a goal is reached, use a restrained silver celebration animation and the completed envelope asset.
+
+Allow users to withdraw savings and record the reason.
+
+==================================================
+16. BILL CALENDAR
+==================================================
+
+Create a full interactive financial calendar.
+
+Display:
+
+- Paydays
+- Recurring bills
+- Subscription renewals
+- Savings contributions
+- Payment deadlines
+- Financial reminders
+
+Use small metallic icons and restrained status indicators.
+
+Selecting a date opens its financial events.
+
+Allow users to mark bills paid.
+
+Prevent duplicate expense creation when marking a bill paid.
+
+Include a chronological upcoming-payments view.
+
+Support reminders:
+
+- Seven days before
+- Three days before
+- One day before
+- On due date
+- Custom reminder
+
+Implement browser notifications where supported and authorized.
+
+Provide an in-app reminder center as a fallback.
+
+==================================================
+17. SHARED HOUSEHOLD BUDGETING
+==================================================
+
+Create an optional shared household workspace.
+
+Use household.png.
+
+Users should be able to maintain both personal and shared budgets.
+
+Support:
+
+- Couples
+- Families
+- Roommates
+- Shared savings goals
+- Shared expenses
+- Split bills
+
+Roles:
+
+Owner
+Editor
+Viewer
+
+Allow equal splits and custom percentages.
+
+Display individual contributions.
+
+Provide a shared activity history.
+
+Keep personal finances private unless explicitly shared.
+
+Implement secure membership checks using Firestore Security Rules.
+
+Do not simulate successful invitations or synchronization when cloud services are unavailable.
+
+==================================================
+18. FINANCIAL DISCIPLINE
+==================================================
+
+Create optional features that encourage consistent money management.
+
+Include:
+
+- Weekly financial check-in
+- No-spend day tracking
+- Budget review reminders
+- Savings streaks
+- Monthly financial summaries
+- Spending limit alerts
+- Custom challenges
+
+Example challenges:
+
+Save $1,000.
+Complete seven no-spend days.
+Reduce dining expenses by 20%.
+Build a three-month emergency fund.
+
+Use sophisticated silver achievement badges.
+
+Avoid childish gamification.
+
+Never shame users for financial difficulties.
+
+==================================================
+19. ONBOARDING
+==================================================
+
+Create a beautiful five-step onboarding experience.
+
+SCREEN 1
+
+Large floating silver envelope.
+
+Welcome to VAULT.
+
+Every dollar. Under control.
+
+Button:
+
+Get Started
+
+SCREEN 2
+
+Ask for:
+
+First name.
+Preferred currency.
+Country or region.
+Preferred appearance.
+
+SCREEN 3
+
+Ask:
+
+How often do you get paid?
+
+Weekly.
+Every two weeks.
+Twice monthly.
+Monthly.
+Irregular income.
+
+Allow the user to enter their next payday.
+
+SCREEN 4
+
+Ask:
+
+How much money are you starting with?
+
+Allow users to add multiple account balances.
+
+SCREEN 5
+
+Choose financial priorities.
+
+- Pay bills on time
+- Control spending
+- Build savings
+- Reduce debt
+- Reach a financial goal
+- Manage household finances
+
+Generate suggested starting envelopes.
+
+Allow users to customize them.
+
+Finish with:
+
+Your vault is ready.
+
+Show a subtle metallic opening animation.
+
+Provide a separate Try Demo option.
+
+Do not populate real user accounts with demonstration transactions.
+
+==================================================
+20. PERSONALIZATION
+==================================================
+
+Create a sophisticated appearance customization screen.
+
+DEFAULT THEME
+
+Titanium Silver.
+
+ADDITIONAL THEMES
+
+Midnight Graphite.
+Platinum White.
+Carbon Black.
+Blush Pink, when matching assets are available.
+
+Allow:
+
+- Light mode
+- Dark mode
+- System appearance
+- Compact envelope cards
+- Expanded envelope cards
+- Grid layout
+- List layout
+- Hide balances
+- Custom category images
+- Custom accent color
+- Reduced motion
+- Haptic feedback where supported
+- Custom financial dashboard ordering
+
+Use a centralized theme engine and design tokens.
+
+All screens must update immediately when changing themes.
+
+==================================================
+21. PROFILE AND SETTINGS
+==================================================
+
+Include:
+
+Personal information.
+Budget preferences.
+Currency.
+Pay schedule.
+Financial accounts.
+Notification settings.
+Appearance.
+Household management.
+Data privacy.
+Security.
+AI permissions.
+Data import.
+Data export.
+Backup and restore.
+Help.
+Sign out.
+Delete account.
+
+Support CSV and JSON export.
+
+Support validated CSV import with a transaction mapping preview.
+
+Allow users to review and resolve possible duplicates before importing.
+
+Provide an optional app lock where supported.
+
+Do not present an insecure cosmetic PIN screen as encryption.
+
+==================================================
+22. MOTION DESIGN
+==================================================
+
+Micro-interactions are essential.
+
+Use precise, natural motion.
+
+Buttons:
+
+Scale to 0.97 when pressed.
+Return smoothly when released.
+Duration around 140ms.
+
+Cards:
+
+Subtle lift on interaction.
+Soft shadow transition.
+Duration around 200ms.
+
+Navigation:
+
+Crossfade and slight horizontal movement.
+Duration around 220ms.
+
+Bottom sheets:
+
+Smooth spring animation.
+Natural gesture dismissal.
+Backdrop dimming.
+
+Financial values:
+
+Animate between previous and updated amounts.
+Avoid distracting digit rolling during input.
+
+Progress bars:
+
+Smoothly interpolate to the new percentage.
+
+Envelope funding:
+
+Animate a silver coin moving into the selected envelope.
+
+3D objects:
+
+Subtle perspective tilt on pointer interaction.
+
+Use restrained depth and realistic motion.
+
+No continuous distracting animations.
+
+Aim for smooth 60fps interactions.
+
+==================================================
+23. RESPONSIVE EXPERIENCE
+==================================================
+
+Design mobile-first.
+
+Primary design viewport:
+
+390px × 844px.
+
+Support:
+
+320px mobile screens.
+375px iPhones.
+390px iPhones.
+430px large phones.
+Tablets.
+Desktop browsers.
+
+On desktop:
+
+Replace bottom navigation with a refined left sidebar.
+
+Display the dashboard using a balanced multi-column layout.
+
+Center the financial workspace.
+
+Keep financial forms compact.
+
+Do not stretch mobile components across the full monitor width.
+
+Installable PWA requirements:
+
+- Web app manifest
+- App icon
+- Offline application shell
+- Local persistence
+- Safe synchronization
+- Standalone display mode
+
+==================================================
+24. DEMONSTRATION DATA
+==================================================
+
+Create a separate optional demo mode with realistic financial records.
+
+User: Zeku
+
+Total tracked balance: $5,840.00
+Available to budget: $1,240.00
+Total allocated: $4,600.00
+
+FIXED ENVELOPES
+
+Housing: $1,200
+Car payment: $400
+Insurance: $150
+Utilities: $180
+Phone: $70
+
+Fixed total: $2,000
+
+VARIABLE ENVELOPES
+
+Groceries: $320
+Fuel: $140
+Dining: $85
+Shopping: $155
+Entertainment: $100
+
+Variable total: $800
+
+SAVINGS ENVELOPES
+
+Emergency fund: $1,000
+Vacation: $500
+New car: $300
+
+Savings total: $1,800
+
+Create mathematically consistent transaction history covering at least three months.
+
+Generate past income, expenses, refunds, transfers, and savings contributions.
+
+Calculate all displayed summaries from the underlying ledger.
+
+Do not hardcode financial dashboard values.
+
+Provide a reset demo button.
+
+==================================================
+25. DATA STRUCTURE
+==================================================
+
+Create structured TypeScript models for:
+
+User
+Account
+Workspace
+WorkspaceMember
+Envelope
+EnvelopeGroup
+Transaction
+Allocation
+Transfer
+IncomeSource
+RecurringPayment
+Subscription
+SavingsGoal
+FinancialReminder
+BudgetPeriod
+FinancialInsight
+Forecast
+Notification
+ThemePreference
+AuditEvent
+
+Use unique identifiers, timestamps, and appropriate relationships.
+
+All financial records must belong to an authorized workspace.
+
+Implement schema versioning and local data migrations.
+
+Protect against duplicate writes during synchronization.
+
+==================================================
+26. TESTING AND QUALITY ASSURANCE
+==================================================
+
+Implement automated tests for:
+
+- Income recording
+- Expense recording
+- Envelope funding
+- Envelope transfers
+- Account transfers
+- Transaction editing
+- Transaction deletion
+- Refund processing
+- Negative balances
+- Month rollover
+- Recurring payments
+- Savings calculations
+- Forecast calculations
+- Duplicate prevention
+- Currency rounding
+- Local persistence
+- Shared workspace authorization
+
+Verify the following complete user journey:
+
+1. Open application.
+2. Complete onboarding.
+3. Enter starting balance.
+4. Create envelopes.
+5. Record a paycheck.
+6. Allocate income.
+7. Record a grocery expense.
+8. Transfer money between envelopes.
+9. Create a recurring subscription.
+10. Create a savings goal.
+11. Review financial insights.
+12. Change appearance.
+13. Close and reopen the application.
+14. Confirm that all data persists.
+
+Run type checking, tests, and a production build.
+
+Fix all build errors and broken interactions.
+
+==================================================
+27. FINAL IMPLEMENTATION REQUIREMENTS
+==================================================
+
+Build the application directly inside Google AI Studio's application environment.
+
+Do not respond solely with a development plan.
+
+Do not generate a marketing website.
+
+Do not leave nonfunctional buttons.
+
+Do not insert placeholder charts.
+
+Do not use random financial values that change when refreshing.
+
+Do not use generic stock photographs.
+
+Do not replace the supplied metallic assets with emojis.
+
+Do not require authentication before a user can try the application.
+
+Do not claim external integrations are connected unless they are actually configured.
+
+This is a budgeting and financial tracking application. It does not hold, custody, or independently transfer real money.
+
+Deliver a polished working application with a complete local-first budgeting experience.
+
+If implementation must be divided into stages, prioritize:
+
+1. Premium visual design and asset integration.
+2. Accurate financial ledger and persistence.
+3. Complete envelope budgeting.
+4. Working income, expense and transfer flows.
+5. Savings goals, bills and subscriptions.
+6. Analytics and forecasting.
+7. AI financial assistance.
+8. Shared household functionality.
+9. Final testing and visual polish.
+
+Continue implementing each stage without waiting for approval.
+
+The finished application should feel like a premium personal finance product that someone would genuinely choose to open every morning.
+
+The experience should communicate financial confidence, precision, ownership, and control.
+
+Build VAULT now.
